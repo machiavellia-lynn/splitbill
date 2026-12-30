@@ -1,6 +1,7 @@
 package tw.edu.tku.yteam.splitbill;
 
 import android.annotation.SuppressLint;
+import android.app.Activity;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
@@ -10,7 +11,6 @@ import android.widget.ListView;
 import android.widget.TextView;
 import android.widget.Toast;
 
-import androidx.appcompat.app.AppCompatActivity;
 
 import org.json.JSONArray;
 import org.json.JSONObject;
@@ -21,7 +21,7 @@ import org.json.JSONObject;
  * from the same server the browser and Electron clients use, so a change made
  * in any client shows up in the others.
  */
-public class MainActivity extends AppCompatActivity {
+public class MainActivity extends Activity {
 
     private SessionStore session;
     private JsonAdapter groupAdapter;
