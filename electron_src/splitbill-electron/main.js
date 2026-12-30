@@ -34,8 +34,12 @@ function localFile(name) {
 
 // log:append — append one line to the local activity log file
 ipcMain.handle('log:append', (_e, line) => {
-  const file = path.join(logsDir(), `activity-${new Date().toISOString().slice(0, 10)}.log`);
-  fs.appendFileSync(file, line + '\n', 'utf8');
+  const now = new Date();
+  const pad = (n) => String(n).padStart(2, '0');
+  const ts = `[${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())} ` +
+    `${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}]`;
+  const file = path.join(logsDir(), `activity-${now.toISOString().slice(0, 10)}.log`);
+  fs.appendFileSync(file, `${ts} ${line}\n`, 'utf8');
   return { ok: true, file };
 });
 
