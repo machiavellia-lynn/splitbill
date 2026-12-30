@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SplitBill — Shared Expense and Debt Simplification</title>
+<link rel="stylesheet" href="style.css?v=20261206b">
+</head>
+<body>
+
+<!-- login / register -->
+<div id="authView" class="auth-wrap">
+  <div class="auth-card">
+    <div class="logo">🧾 SplitBill</div>
+    <p class="tagline">Shared expenses &amp; debt simplification for friends and roommates. All amounts in NT$.</p>
+
+    <div class="tabs">
+      <button id="tabLogin" class="tab active">Login</button>
+      <button id="tabRegister" class="tab">Register</button>
+    </div>
+
+    <form id="loginForm">
+      <label>Email <input type="email" id="loginEmail" required placeholder="413855643@splitbill.tw"></label>
+      <label>Password <input type="password" id="loginPassword" required placeholder="Your password"></label>
+      <button type="submit" class="btn primary full">Login</button>
+      <p class="hint">New here? Register with your student ID first, then log in with your email.</p>
+    </form>
+
+    <form id="registerForm" class="hidden">
+      <label>Student ID <input type="text" id="regStudentId" required placeholder="413855643"></label>
+      <label>Full name <input type="text" id="regName" required placeholder="林神明"></label>
+      <label>Email <input type="email" id="regEmail" required placeholder="413855643@splitbill.tw"></label>
+      <label>Password <input type="password" id="regPassword" required minlength="6"></label>
+      <button type="submit" class="btn primary full">Create account</button>
+    </form>
+    <div id="authError" class="error hidden"></div>
+  </div>
+  <p class="footer-note">Tamkang University · Network-Based Application Design (115netprg) · yteam</p>
+</div>
+
+<!-- main app -->
+<div id="appView" class="app hidden">
+  <aside class="sidebar">
+    <div class="logo small">🧾 SplitBill</div>
+    <div class="profile">
+      <div class="profile-name" id="profileName">—</div>
+      <div class="profile-meta" id="profileMeta">—</div>
+      <div class="profile-balance">Total net balance: <b id="profileBalance">NT$0</b></div>
+      <div class="row gap">
+        <button id="editNameBtn" class="btn tiny">Edit name</button>
+        <button id="logoutBtn" class="btn tiny danger">Logout</button>
+        <button id="deleteAccountBtn" class="btn tiny danger">Delete account</button>
+      </div>
+    </div>
+    <div class="side-head">
+      <span>My Groups</span>
+      <button id="newGroupBtn" class="btn tiny primary">+ New</button>
+    </div>
+    <div id="groupList" class="group-list"></div>
+  </aside>
+
+  <main class="main">
+    <div id="noGroup" class="empty">
+      <h2>No group selected</h2>
+      <p>Create a group for a dinner, a trip, or a dormitory — then add expenses and let SplitBill simplify who owes whom.</p>
+      <button class="btn primary" onclick="document.getElementById('newGroupBtn').click()">Create your first group</button>
+    </div>
+
+    <div id="groupView" class="hidden">
+      <header class="group-head">
+        <div>
+          <h2 id="gName">—</h2>
+          <div class="muted" id="gMeta">—</div>
+          <div class="members" id="gMembers"></div>
+        </div>
+        <div class="row gap">
+          <button id="addMemberBtn" class="btn">+ Add member</button>
+          <button id="editGroupBtn" class="btn">Edit group</button>
+          <button id="exportBtn" class="btn">Export CSV</button>
+        </div>
+      </header>
+
+      <div class="tabs">
+        <button class="tab gtab active" data-tab="expenses">Expenses</button>
+        <button class="tab gtab" data-tab="balances">Balances</button>
+        <button class="tab gtab" data-tab="settle">Settle Up</button>
+        <button class="tab gtab" data-tab="summary">Summary</button>
+      </div>
+
+      <!-- expenses tab -->
+      <section id="tab-expenses">
+        <div class="toolbar">
+          <div class="row gap wrap">
+            <select id="fCategory">
+              <option value="">All categories</option>
+              <option>food</option><option>transport</option><option>accommodation</option>
+              <option>entertainment</option><option>shopping</option><option>other</option>
+            </select>
+            <select id="fPayer"><option value="">All payers</option></select>
+            <input type="date" id="fFrom"> <span class="muted">to</span> <input type="date" id="fTo">
+            <button id="fApply" class="btn">Filter</button>
+            <button id="fClear" class="btn">Clear</button>
+          </div>
+          <button id="addExpenseBtn" class="btn primary">+ Add expense</button>
+        </div>
+        <table class="table">
+          <thead><tr><th>Date</th><th>Title</th><th>Category</th><th>Paid by</th><th>Split</th><th class="num">Amount</th><th></th></tr></thead>
+          <tbody id="expenseRows"></tbody>
+        </table>
+        <div id="expenseEmpty" class="empty small hidden">No expenses yet.</div>
+      </section>
+
+      <!-- balances tab -->
+      <section id="tab-balances" class="hidden">
+        <div class="stat-row">
+          <div class="stat"><span>Total group spending</span><b id="balTotal">NT$0</b></div>
+        </div>
+        <table class="table">
+          <thead><tr><th>Member</th><th class="num">Total paid</th><th class="num">Total share</th><th class="num">Net balance</th></tr></thead>
+          <tbody id="balanceRows"></tbody>
+        </table>
+        <h3>Suggested settlements (debt simplification)</h3>
+        <div id="suggestedList"></div>
+      </section>
+
+      <!-- settle up tab -->
+      <section id="tab-settle" class="hidden">
+        <form id="settleForm" class="inline-form">
+          <select id="sFrom" required></select><span class="muted">pays</span>
+          <select id="sTo" required></select>
+          <input type="number" id="sAmount" min="1" step="1" placeholder="NT$ amount" required>
+          <select id="sMethod"><option value="cash">Cash</option><option value="bank">Bank transfer</option><option value="linepay">LINE Pay</option><option value="other">Other</option></select>
+          <input type="date" id="sDate" required>
+          <button type="submit" class="btn primary">Record settlement</button>
+        </form>
+        <table class="table">
+          <thead><tr><th>Date</th><th>From</th><th>To</th><th>Method</th><th class="num">Amount</th></tr></thead>
+          <tbody id="settlementRows"></tbody>
+        </table>
+        <div id="settlementEmpty" class="empty small hidden">No settlements recorded yet.</div>
+      </section>
+
+      <!-- summary tab -->
+      <section id="tab-summary" class="hidden">
+        <div class="toolbar">
+          <div class="row gap"><label class="muted">Month <input type="month" id="sumMonth"></label>
+          <button id="sumApply" class="btn">Show</button>
+          <button id="sumAll" class="btn">All time</button></div>
+        </div>
+        <div class="stat-row">
+          <div class="stat"><span>Total spending</span><b id="sumTotal">NT$0</b></div>
+        </div>
+        <div class="two-col">
+          <div><h3>By category</h3><table class="table"><tbody id="sumCategory"></tbody></table></div>
+          <div><h3>By member (paid)</h3><table class="table"><tbody id="sumMember"></tbody></table></div>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<!-- modal -->
+<div id="modalBackdrop" class="backdrop hidden">
+  <div class="modal">
+    <div class="modal-head"><h3 id="modalTitle">—</h3><button id="modalClose" class="btn tiny">✕</button></div>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+
+<script src="app.js?v=20261216d"></script>
+</body>
+</html>

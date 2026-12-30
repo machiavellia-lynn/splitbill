@@ -1,0 +1,32 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'tw.edu.tku.yteam.splitbill'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "tw.edu.tku.yteam.splitbill"
+        minSdk 24
+        targetSdk 34
+        versionCode 1
+        versionName "1.0"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    // No external HTTP library: HttpURLConnection + org.json ship with Android,
+    // so the project builds with zero third-party dependencies.
+}

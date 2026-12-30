@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">SplitBill</string>
+    <string name="hello_format">Hi, %1$s</string>
+</resources>
