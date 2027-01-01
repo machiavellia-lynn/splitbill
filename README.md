@@ -1,13 +1,13 @@
 # SplitBill — Shared Expense and Debt Simplification for Friends and Roommates
 
-Term project for **TKU 115 Network-based Application Design** — group **yteam**.
+Term project for **TKU 115 Network-based Application Design**, group **yteam**.
 
 SplitBill lets a group of friends or roommates record shared expenses, split them
 equally or with custom shares, see who owes whom, and settle up with the minimum
 number of transfers (debt simplification). Amounts are whole NT$ (TWD) integers.
 
-One server, three clients — every client reads and writes the same data through
-the same REST API, so a change made in the browser instantly appears in the
+One server, three clients. Every client reads and writes the same data through
+the same REST API, so a change made in the browser instantly shows up in the
 Electron desktop app and the Android app:
 
 | Client | Tech | Role |
@@ -101,18 +101,18 @@ npm start
 
 The Electron window loads the same web UI from the server URL
 (`http://127.0.0.1:3100` by default; override with the `SPLITBILL_SERVER_URL`
-environment variable). Local desktop features — activity log, draft expense,
-cache, CSV export, notifications, system info — are provided through the
-preload `contextBridge` (`window.splitbill`); the renderer has no direct Node
+environment variable). Local desktop features (activity log, draft expense,
+cache, CSV export, notifications, system info) run through the preload
+`contextBridge` (`window.splitbill`); the renderer has no direct Node
 access. Activity logs are written to the Electron `userData/logs/` folder
 (open it from the in-app button).
 
 ### 3. Android client
 
 1. Open `android_src/SplitBillAndroid` in **Android Studio**.
-2. Let Gradle sync (first sync downloads Gradle 8.2 + SDK 34 automatically).
+2. Let Gradle sync (first sync downloads Gradle 8.13 + SDK 35 automatically).
 3. Run the `app` configuration on an emulator.
-4. The app connects to **`http://10.0.2.2:3100`** — `10.0.2.2` is the emulator's
+4. The app connects to **`http://10.0.2.2:3100`**: `10.0.2.2` is the emulator's
    alias for the host PC's `127.0.0.1`, so make sure the server from step 1 is
    running on the same PC.
 5. Cleartext HTTP is required for `10.0.2.2` and is enabled **only** for

@@ -32,7 +32,7 @@ function localFile(name) {
 // IPC handlers
 // ---------------------------------------------------------------
 
-// log:append — append one line to the local activity log file
+// log:append: append one line to the local activity log file
 ipcMain.handle('log:append', (_e, line) => {
   const now = new Date();
   const pad = (n) => String(n).padStart(2, '0');
@@ -43,13 +43,13 @@ ipcMain.handle('log:append', (_e, line) => {
   return { ok: true, file };
 });
 
-// log:open-folder — open the folder containing the log files
+// log:open-folder: open the folder containing the log files
 ipcMain.handle('log:open-folder', async () => {
   const result = await shell.openPath(logsDir());
   return { ok: !result, error: result || null };
 });
 
-// export:save-report — save the settlement report as a local CSV file
+// export:save-report: save the settlement report as a local CSV file
 ipcMain.handle('export:save-report', async (_e, { defaultName, content }) => {
   const { canceled, filePath } = await dialog.showSaveDialog(mainWindow, {
     title: 'Save settlement report',
@@ -61,7 +61,7 @@ ipcMain.handle('export:save-report', async (_e, { defaultName, content }) => {
   return { saved: true, filePath };
 });
 
-// draft:get / draft:set — unfinished expense draft, survives restarts
+// draft:get / draft:set: unfinished expense draft, survives restarts
 ipcMain.handle('draft:get', (_e) => {
   const f = localFile('draft.json');
   if (!fs.existsSync(f)) return null;
@@ -77,7 +77,7 @@ ipcMain.handle('draft:set', (_e, draft) => {
   return { ok: true };
 });
 
-// cache:get / cache:set — last-loaded groups/expenses/balances for instant start
+// cache:get / cache:set: last-loaded groups/expenses/balances for instant start
 ipcMain.handle('cache:get', (_e, key) => {
   const f = localFile('cache.json');
   if (!fs.existsSync(f)) return { ok: true, value: null };
@@ -105,7 +105,7 @@ ipcMain.handle('cache:set', (_e, keyOrObj, maybeValue) => {
   return { ok: true };
 });
 
-// notify:show — native OS notification
+// notify:show: native OS notification
 ipcMain.handle('notify:show', (_e, { title, body }) => {
   if (Notification.isSupported()) {
     new Notification({ title: title || 'SplitBill', body: body || '' }).show();
@@ -114,7 +114,7 @@ ipcMain.handle('notify:show', (_e, { title, body }) => {
   return { ok: false };
 });
 
-// system:info — OS, CPU, memory, app version for the Settings/About page
+// system:info: OS, CPU, memory, app version for the Settings/About page
 ipcMain.handle('system:info', () => ({
   os: `${os.type()} ${os.release()}`,
   platform: process.platform,
@@ -129,7 +129,7 @@ ipcMain.handle('system:info', () => ({
   hostname: os.hostname(),
 }));
 
-// app:server-url — remember which server URL the user typed (persists)
+// app:server-url: remember which server URL the user typed (persists)
 ipcMain.handle('app:get-server-url', () => {
   const f = localFile('server-url.txt');
   return { ok: true, url: fs.existsSync(f) ? fs.readFileSync(f, 'utf8').trim() : '' };

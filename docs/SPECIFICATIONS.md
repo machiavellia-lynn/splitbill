@@ -3,7 +3,7 @@
 Tamkang University
 Network-Based Application Design (115netprg)
 Term Project Specification
-SplitBill — Shared Expense and Debt Simplification for Friends and Roommates
+SplitBill: Shared Expense and Debt Simplification for Friends and Roommates
 Group
 yteam
 Member
@@ -19,7 +19,7 @@ Member
 Due date
 Thursday, November 26, 2026
 1. Title of the Web Application
-SplitBill — Shared Expense and Debt Simplification for Friends and Roommates
+SplitBill: Shared Expense and Debt Simplification for Friends and Roommates
 2. Purpose / Objectives
 When friends eat out together, travel together, or share a dormitory, one person often pays first and the cost must be divided later. In practice this is calculated manually in a chat application: the total is hard to divide when some members did not share every item, small debts in many directions become confusing, and people forget who has already paid. SplitBill records every shared expense once and calculates the rest automatically.
 Objectives:
@@ -43,7 +43,7 @@ Register / Login / Logout: create an account, log in, receive a JWT, and log out
 Profile: view and edit display name; view the groups the user belongs to and the user's total balance across all groups.
 Groups: create a group (name, description, occasion type: meal / trip / dormitory / other), edit a group, and invite members by student ID or e-mail. The group's currency is fixed to NT$.
 Expenses: add, edit, and delete an expense: title, amount (NT$), who paid (payer), date, category (food, transport, accommodation, entertainment, shopping, other), and an optional note. All data is entered manually by typing in a form.
-Split methods: for each expense choose one of two methods: (1) Equal — divided equally among the selected members; (2) Custom amounts — the user types each member's exact NT$ amount manually. The server checks that the custom amounts add up to the total amount.
+Split methods: for each expense choose one of two methods: (1) Equal, divided equally among the selected members; (2) Custom amounts, the user types each member's exact NT$ amount manually. The server checks that the custom amounts add up to the total amount.
 Balances dashboard: per group, a table of each member's total paid, total share, and net balance, plus the group's total spending.
 Suggested settlements: a list of transfers in the form 'A pays B NT$600' calculated by the debt-simplification function.
 Record a settlement: mark a suggested transfer (or a custom amount) as paid, with method (cash / bank transfer / LINE Pay / other) and date.
@@ -76,9 +76,9 @@ system:info
 Renderer → Main
 Return OS, CPU, memory, and app version (os module) for the Settings / About page.
 Details of the main Electron-only functions:
-Local activity logging (primary IPC feature): every important action performed in the client — login, creating / editing / deleting an expense, recording a settlement, exporting a report — is sent through the log:append channel and recorded by the main process in a local text file, e.g. <userData>/logs/activity-2026-11-26.log, with timestamp, user, and action. Example line:
+Local activity logging (primary IPC feature): every important action performed in the client (login, creating / editing / deleting an expense, recording a settlement, exporting a report) is sent through the log:append channel and recorded by the main process in a local text file, e.g. <userData>/logs/activity-2026-11-26.log, with timestamp, user, and action. Example line:
 [2026-11-26 19:30:12] user=413855643 action=CREATE_EXPENSE group=3 expense="Dinner" amount=1500 currency=TWD payer=413855643 split=equal
-Export a settlement report as a local file: at the end of a trip the group can export one report — all expenses, balances, and suggested transfers — and save it anywhere on the computer as a simple CSV text file through the native save dialog.
+Export a settlement report as a local file: at the end of a trip the group can export one report containing all expenses, balances, and suggested transfers, and save it anywhere on the computer as a simple CSV text file through the native save dialog.
 Offline drafts: an expense entered while offline (for example in a restaurant without a stable connection) is saved as a local draft. When the connection returns, the user can submit the draft to the server with one click.
 Offline cache: the last synchronized groups and balances are cached locally; if the server is unreachable, the app shows the cached data in read-only mode.
 Native notifications: the app can remind a member, with a native Windows notification, that they still have an unpaid balance in a group.
@@ -262,4 +262,4 @@ Electron (main process, preload + contextBridge, ipcRenderer / ipcMain), Node.js
 Tools
 Git / GitHub, Postman for API testing
 8. Summary
-SplitBill solves a problem every student knows — dividing shared costs — with one REST server and two clients. All amounts are in New Taiwan Dollars (NT$) as integers. Its core logic is simple: expenses are typed in manually, split equally or by custom amounts, and the server calculates net balances and simplifies the debts. The Electron client uses IPC only for simple local features that are realistic for students to implement: writing an activity log file, saving an offline draft and a local cache, and exporting a settlement report as a local CSV file.
+SplitBill solves a problem every student knows, dividing shared costs, with one REST server and two clients. All amounts are in New Taiwan Dollars (NT$) as integers. Its core logic is simple: expenses are typed in manually, split equally or by custom amounts, and the server calculates net balances and simplifies the debts. The Electron client uses IPC only for simple local features that are realistic for students to implement: writing an activity log file, saving an offline draft and a local cache, and exporting a settlement report as a local CSV file.
