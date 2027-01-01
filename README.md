@@ -19,7 +19,7 @@ Electron desktop app and the Android app:
 
 ## Demo video
 
-[![SplitBill demo video](docs/video-thumbnail.png)](VIDEO_URL)
+[![SplitBill demo video](docs/video-thumbnail.png)](https://drive.google.com/file/d/1KrO5FXw-Qwh6ZmnQ3rkqBZ19NVKJsaqt/view?usp=sharing)
 
 > *Click the thumbnail to watch the demo video (YouTube / Drive / Panopto).*
 
