@@ -1,0 +1,32 @@
+# Node
+node_modules/
+npm-debug.log
+
+# Runtime data
+*.db
+*.db-wal
+*.db-shm
+data/
+
+# Env / secrets
+.env
+
+# Electron
+electron_src/*/node_modules/
+electron_src/*/out/
+
+# Android
+android_src/*/.gradle/
+android_src/*/build/
+android_src/*/app/build/
+android_src/*/local.properties
+android_src/*/.idea/
+android_src/*/*.iml
+android_src/*/captures/
+*.apk
+*.aab
+
+# OS / editors
+.DS_Store
+Thumbs.db
+*.swp
